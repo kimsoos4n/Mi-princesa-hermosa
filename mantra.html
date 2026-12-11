@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tu mantra de hoy</title>
+<meta name="claude:search" content="Una tarjeta diaria con un mantra y una frase cariñosa que cambian cada día. Se toca un capullo de margarita, la flor se abre y aparece el mensaje del día con la fecha, entre violetas y pétalos. Parecida a un calendario de frases o una nota de amor diaria.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* VOICE  tender, daily, small: a love note left on the pillow every morning
+   IDEA   a tear-off daily card from a flower calendar
+   PICTURE a daisy bud that opens into a full daisy among violets
+   COLOUR blush ground, violet #6b4aa8 support, wine ink, daisy yellow accent
+   TYPE   Pinyon Script for the phrase, Cormorant italic labels, Lora body */
+:root{color-scheme:light;--wine:#5b1a2e;--vio:#6b4aa8;--ink:#3a1420}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 50% 20%,#fff6f6,#f6dbe2 55%,#e4c6e8);color:var(--ink);font:17px/1.65 Lora,Georgia,serif;display:grid;place-items:center;padding:max(env(safe-area-inset-top),24px) 18px max(env(safe-area-inset-bottom),24px);overflow-x:clip}
+h1,h2{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:2px solid var(--vio);outline-offset:4px;border-radius:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.box{width:min(100%,460px);text-align:center;position:relative;z-index:2}
+.date{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:var(--vio);margin:0 0 4px}
+h1{font-size:clamp(40px,11vw,54px);color:var(--wine)}
+.flower{display:block;margin:6px auto 0;width:min(78vw,300px);aspect-ratio:1;position:relative}
+.flower svg{width:100%;height:100%;overflow:visible}
+.pt{transform-origin:150px 150px;transform:scale(0);transition:transform 1.1s cubic-bezier(.2,.9,.3,1.15)}
+.open .pt{transform:scale(1)}
+.open g:nth-child(2n) .pt{transition-delay:.08s}
+.bud{transition:opacity .5s}.open .bud{opacity:0}
+.ctr{transform-origin:150px 150px;transform:scale(0);transition:transform 1s .3s}.open .ctr{transform:scale(1)}
+.hint{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:21px;color:var(--wine);margin:2px 0 0;animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+.open~.hint{display:none}
+.card{margin-top:4px;background:rgba(255,252,250,.86);border-radius:26px;padding:28px clamp(20px,6vw,36px);box-shadow:0 26px 60px -30px rgba(91,26,46,.5);border:1px solid #fff;opacity:0;transform:translateY(24px);transition:opacity 1s .7s,transform 1s .7s;display:none}
+.card.show{display:block}.card.in{opacity:1;transform:none}
+.lab{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;color:var(--vio);margin:0}
+.mantra{font-size:19px;margin:4px 0 0}
+hr{border:0;height:1px;width:60%;margin:22px auto;background:linear-gradient(90deg,transparent,#d9b8d6,transparent)}
+.frase{font-family:"Pinyon Script",cursive;font-size:clamp(30px,8.4vw,40px);line-height:1.25;color:var(--wine);margin:6px 0 0}
+.foot{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;color:#8a5a75;margin:22px 0 0}
+.vi{position:fixed;pointer-events:none;z-index:0;opacity:.9}
+</style>
+
+<div class="vi" style="left:-20px;bottom:-14px;width:150px" id="v1"></div>
+<div class="vi" style="right:-22px;top:-18px;width:92px;transform:rotate(160deg)" id="v2"></div>
+
+<main class="box">
+  <p class="date" id="date">Hoy</p>
+  <h1 class="script" style="font-family:'Pinyon Script',cursive;font-style:normal;font-weight:400">Tu mantra de hoy</h1>
+  <button class="flower" id="fl" aria-label="Abrir el mensaje de hoy"><svg viewBox="0 0 300 300" id="daisy"></svg></button>
+  <p class="hint">Toca la flor para abrir el mensaje de hoy</p>
+  <section class="card" id="card" aria-live="polite">
+    <p class="lab">Mantra del día</p>
+    <p class="mantra" id="mantra"></p>
+    <hr>
+    <p class="lab">De mí para ti</p>
+    <p class="frase" id="frase"></p>
+    <p class="foot">Vuelve mañana: habrá uno nuevo esperándote.</p>
+  </section>
+</main>
+
+<script>
+{
+const M=[
+'Hoy elijo tratarme con la misma ternura con la que trato a los demás.',
+'Respiro hondo: no tengo que resolverlo todo hoy.',
+'Merezco descanso sin tener que ganármelo.',
+'Mi calma también es una forma de fuerza.',
+'Florezco a mi ritmo, y mi ritmo está bien.',
+'Soy suficiente, tal como soy, hoy.',
+'Suelto lo que no depende de mí.',
+'Mi mente es brillante y mi corazón, inmenso.',
+'Me permito disfrutar las cosas pequeñas.',
+'Hoy me hablo bonito.',
+'Confío en mí y en el camino que estoy construyendo.',
+'Lo que siembro con paciencia, florece.',
+'Tengo derecho a hacer una pausa.',
+'Mi sensibilidad es un regalo, no una carga.',
+'Hago lo mejor que puedo, y eso es valioso.',
+'Hoy me doy permiso para ser feliz sin culpa.',
+'Soy hogar para mí misma.',
+'Cada día aprendo, crezco y me sostengo.',
+'Mi luz no se apaga por un día difícil.',
+'Elijo la paz por encima de la prisa.',
+'Me rodeo de lo que me hace bien.',
+'Mi voz importa y mis ideas también.',
+'Hoy celebro lo lejos que he llegado.',
+'Soy capaz de cosas grandes y de cosas tiernas.',
+'Me cuido como cuido a quienes amo.',
+'Puedo ir despacio y aun así llegar.',
+'La vida también me tiene guardadas cosas bonitas.',
+'Me abrazo en mis días buenos y en los no tan buenos.',
+'Confío en mí: cada paso que doy hoy me acerca a todo lo que sueño.',
+'Hoy respiro, sonrío y sigo.',
+'Merezco ser querida con calma y con verdad.'
+];
+const F=[
+'Mi tesoro, eres la mejor.',
+'Eres increíble, mi princesa hermosa.',
+'Te quiero mucho, corazón divino.',
+'Si hoy estás cansada, recuerda que hay alguien que te admira muchísimo.',
+'Ojalá supieras lo bonita que te ves cuando piensas.',
+'Tus gafas, tu risa y tus ideas: mi combinación favorita del universo.',
+'Me encanta perderme contigo en conversaciones que no terminan.',
+'Eres mi lugar tranquilo, mi asilo.',
+'Hoy el mundo es un poquito mejor porque tú estás en él.',
+'Gracias por existir así, tan tú.',
+'Eres poesía caminando, princesa.',
+'Me gustas tanto que a veces no sé cómo decirlo.',
+'Eres la mujer más hermosa del universo, y no exagero.',
+'Que tu día tenga margaritas, violetas y mucha calma.',
+'Pensé en ti y sonreí. Así de simple.',
+'Tu inteligencia me fascina y tu corazón me encanta.',
+'Eres mi persona favorita para hablar de todo y de nada.',
+'Hoy te mando un abrazo largo, de esos que se quedan.',
+'Brillas incluso cuando no te das cuenta.',
+'Contigo hasta el café sabe mejor.',
+'Eres mi casualidad más bonita.',
+'De todas las cosas bonitas que me ha dado la vida, tú eres la que más me hace sonreír. Me gustas muchísimo, mi princesa hermosa.',
+'No olvides hoy lo valiosa que eres.',
+'Eres fuerte, eres dulce, eres tú: la combinación perfecta.',
+'Si pudiera, te regalaría un día entero de tranquilidad.',
+'Tu sonrisa es mi parte favorita del día.',
+'Eres mi verdad más bonita.',
+'Cuando dudes de ti, préstame mis ojos un ratito.',
+'Te admiro más de lo que imaginas, princesa.',
+'Que hoy la vida te trate tan bonito como tú tratas a los demás.',
+'Te quiero hoy, y en cada página que nos falte por leer.',
+'Gracias por dejar huella en todo lo que tocas, incluida mi vida.'
+];
+const now=new Date();
+const day=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5);
+document.getElementById('mantra').textContent=M[day%M.length];
+document.getElementById('frase').textContent=F[(day*7+3)%F.length];
+const fmt=new Intl.DateTimeFormat('es-CO',{weekday:'long',day:'numeric',month:'long'}).format(now);
+document.getElementById('date').textContent=fmt.charAt(0).toUpperCase()+fmt.slice(1);
+
+let g='<circle cx="150" cy="150" r="120" fill="#fff" opacity=".35"/><path d="M150 300Q146 240 150 190" stroke="#557043" stroke-width="5" fill="none"/>';
+for(let i=0;i<18;i++)g+=`<g transform="rotate(${i*20} 150 150)"><ellipse class="pt" cx="150" cy="88" rx="15" ry="56" fill="${i%2?'#ffffff':'#fff7f4'}" stroke="#efd9dc"/></g>`;
+g+='<path class="bud" d="M150 176C124 166 126 128 150 112C174 128 176 166 150 176Z" fill="#fff7f4" stroke="#e6cfd4"/><path class="bud" d="M134 170C128 158 140 154 150 162C160 154 172 158 166 170Z" fill="#6f8f58"/>';
+g+='<g class="ctr"><circle cx="150" cy="150" r="30" fill="#ffcf4d"/><circle cx="150" cy="150" r="30" fill="none" stroke="#e8a92c" stroke-width="3" stroke-dasharray="2 5"/><circle cx="142" cy="141" r="8" fill="#fff" opacity=".3"/></g>';
+document.getElementById('daisy').innerHTML=g;
+const vio=`<svg viewBox="0 0 150 150">${[[40,80,1],[90,60,.85],[70,115,.75]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0Q-6 40 -20 70" stroke="#557043" stroke-width="3" fill="none"/>${[[-35,'#7c55c2'],[35,'#7c55c2'],[-100,'#9b74da'],[100,'#9b74da'],[180,'#b596ea']].map(([a,c])=>`<ellipse cy="-13" rx="10" ry="14" fill="${c}" transform="rotate(${a})"/>`).join('')}<circle r="4.5" fill="#ffd45e"/></g>`).join('')}</svg>`;
+document.getElementById('v1').innerHTML=vio;document.getElementById('v2').innerHTML=vio;
+const fl=document.getElementById('fl'),card=document.getElementById('card');
+fl.addEventListener('click',()=>{if(fl.classList.contains('open'))return;fl.classList.add('open');fl.setAttribute('aria-label','Mensaje de hoy abierto');card.classList.add('show');requestAnimationFrame(()=>requestAnimationFrame(()=>card.classList.add('in')))});
+}
+</script>
+</body>
+</html>

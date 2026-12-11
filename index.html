@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para mi princesa hermosa</title>
+<meta name="claude:search" content="Una carta de amor interactiva por capítulos, con flores ilustradas que crecen, pétalos que caen y un ambiente distinto en cada escena. Se abre un sobre con un sello, se avanza tocando o deslizando, se descubren cuatro mensajes bajo un cielo estrellado y se termina en una galería de recuerdos en polaroids. Parecida a una tarjeta romántica digital o a un álbum de flores prensadas.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* VOICE  tender, slow, intimate: a letter read aloud
+   IDEA   a pressed-flower keepsake album, one bloom and one feeling per page
+   PICTURE hand-drawn SVG bouquets that grow each chapter, petals drifting down
+   COLOUR blush + wine + soft gold; every chapter its own light (dawn, garden, dusk, moon, gold, stars)
+   TYPE   Cormorant Garamond italic titles, Lora body, Pinyon Script for the words that matter */
+:root{color-scheme:light;--wine:#5b1a2e;--rose:#b94a66;--gold:#b98a3e;--ink:#3a1420;--paper:rgba(255,250,248,.8)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#f3d3d6;color:var(--ink);font:17px/1.75 Lora,Georgia,serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-style:italic;line-height:1.05;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+.script{font-family:"Pinyon Script",cursive!important;font-style:normal!important;font-weight:400!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.scene{position:fixed;inset:0;overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transition:opacity 1s ease,visibility 1s;background:var(--bg);padding:max(env(safe-area-inset-top),26px) 18px calc(112px + env(safe-area-inset-bottom))}
+.scene.on{opacity:1;visibility:visible;z-index:1}
+.wrap{position:relative;z-index:2;max-width:620px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.art{display:block;width:min(100%,340px);aspect-ratio:300/240;margin:0 auto -6px}
+.card{background:var(--paper);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:24px;padding:clamp(22px,5.5vw,40px);box-shadow:0 24px 60px -30px rgba(91,26,46,.55);border:1px solid rgba(255,255,255,.7)}
+.kicker{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;color:var(--rose);text-align:center;margin:0 0 4px}
+.card h2{font-size:clamp(34px,8vw,48px);text-align:center;color:var(--wine);margin-bottom:18px}
+.card h2.script{font-size:clamp(40px,10vw,60px);line-height:1.15}
+.card p{margin:0 0 1em}.card p:last-child{margin:0}
+.hello{font-family:"Pinyon Script",cursive;font-size:clamp(30px,7vw,38px);color:var(--wine);line-height:1.2;margin-bottom:.4em!important}
+.hl{font-family:"Pinyon Script",cursive;font-style:normal;font-size:1.5em;line-height:1.1;color:var(--wine);text-shadow:0 0 18px rgba(255,255,255,.9)}
+.scene.on .card{animation:rise 1.1s .35s cubic-bezier(.2,.8,.2,1) both}
+.scene.on .bl{animation:grow 1.6s cubic-bezier(.2,.9,.25,1) both}
+.sw{animation:sway 7s ease-in-out infinite alternate}
+.scene.on .deco{animation:fade 2s both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+@keyframes grow{from{transform:scale(.05);opacity:0}40%{opacity:1}}
+@keyframes sway{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+@keyframes fade{from{opacity:0}}
+.night{--paper:rgba(24,22,58,.62);color:#f6ecf4}
+.night .card{border-color:rgba(255,255,255,.14);box-shadow:0 24px 60px -30px #000}
+.night .card h2,.night .hl,.night .hello{color:#ffe3ec;text-shadow:0 0 22px rgba(255,190,215,.45)}
+.night .kicker{color:#f2b9cc}
+.sky{position:fixed;inset:0;pointer-events:none;z-index:0}
+.sky i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:tw 3.5s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.15}to{opacity:1;box-shadow:0 0 6px #fff}}
+</style>
+
+<!-- Portada -->
+<style>
+.cover .wrap{align-items:center;text-align:center;gap:22px}
+.cover h1{font-size:clamp(48px,13vw,76px);color:var(--wine);line-height:1.1}
+.env{position:relative;width:min(82vw,330px);aspect-ratio:3/2;margin:8px 0;perspective:900px;filter:drop-shadow(0 22px 30px rgba(91,26,46,.35))}
+.env span{position:absolute;display:block}
+.e-back{inset:0;background:#d98d9d;border-radius:10px}
+.e-letter{left:7%;right:7%;top:7%;height:86%;background:#fffaf6;border-radius:6px;z-index:2;transition:transform 1s .55s cubic-bezier(.2,.8,.2,1);background-image:repeating-linear-gradient(180deg,transparent 0 17px,#f1d6d9 17px 18px);background-position:0 30px;background-size:76% 100%;background-repeat:no-repeat;background-origin:content-box;padding:0 12%}
+.e-front{inset:0;z-index:3;background:linear-gradient(160deg,#f2c3cb,#e9a9b6);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);border-radius:10px}
+.e-flap{left:0;right:0;top:0;height:60%;z-index:4;background:linear-gradient(180deg,#e7a2b1,#dc8ea0);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s ease,z-index 0s .4s;border-radius:10px 10px 0 0}
+.seal{left:50%;top:60%;width:58px;height:58px;margin:-29px 0 0 -29px;z-index:5;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a8344f,#6b1a2f 70%);box-shadow:0 4px 10px rgba(60,10,25,.45),inset 0 0 0 4px rgba(255,255,255,.08);display:grid!important;place-items:center;transition:transform .5s,opacity .5s;animation:beat 1.8s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.1)}30%{transform:scale(1)}45%{transform:scale(1.07)}}
+.env.open .seal{opacity:0;transform:scale(.4);animation:none}
+.env.open .e-flap{transform:rotateX(180deg);z-index:1}
+.env.open .e-letter{transform:translateY(-48%)}
+.hint{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:var(--rose);margin:0;animation:fade 2s 1s both}
+</style>
+<section class="scene cover on" data-p="rose" style="--bg:radial-gradient(ellipse at 50% 28%,#fff4f2,#f7d6da 55%,#eab2bf)">
+  <div class="wrap">
+    <p class="kicker">Un pequeño detalle, desde lo más profundo de mi corazón</p>
+    <h1 class="script">Para mi princesa hermosa</h1>
+    <button class="env" id="env" aria-label="Abrir la carta">
+      <span class="e-back"></span><span class="e-letter"></span><span class="e-front"></span><span class="e-flap"></span>
+      <span class="seal"><svg width="26" height="24" viewBox="0 0 26 24"><path d="M13 23C5 17 0 12 0 7A6.5 6.5 0 0 1 13 4a6.5 6.5 0 0 1 13 3c0 5-5 10-13 16Z" fill="#f7c9d3"/></svg></span>
+    </button>
+    <p class="hint">Toca el sello para abrir</p>
+  </div>
+</section>
+
+<!-- Carta, capítulo a capítulo -->
+<section class="scene" data-p="rose" style="--bg:linear-gradient(180deg,#fdf0ea 0%,#f8d6d3 60%,#f1bdc4 100%)">
+  <div class="wrap">
+    <svg class="art" data-art="dawn" viewBox="0 0 300 240" aria-hidden="true"></svg>
+    <article class="card">
+      <p class="kicker">Para empezar</p>
+      <h2>Un momento para ti</h2>
+      <p class="hello">Mi princesa hermosa,</p>
+      <p>Quería darte este detalle desde lo más profundo de mi corazón, para que puedas regalarte un momento para ti, una pausa entre tantas responsabilidades, pensamientos y cosas que ocupan tu mente día a día. Me gustaría que estas flores te acompañaran un rato y te permitieran mirar algo distinto, sonreír un poco y recordar que también mereces espacios de tranquilidad y belleza.</p>
+    </article>
+  </div>
+</section>
+
+<section class="scene" data-p="rose" style="--bg:linear-gradient(180deg,#f2f3e5,#f6dcd8 68%,#efc6cb)">
+  <div class="wrap">
+    <svg class="art" data-art="garden" viewBox="0 0 300 240" aria-hidden="true"></svg>
+    <article class="card">
+      <p class="kicker">Sobre las flores</p>
+      <h2>Lo que las palabras no alcanzan</h2>
+      <p>Las flores siempre han tenido un significado muy especial para mí. No las veo únicamente como un detalle bonito, sino como una expresión sincera de aquello que las palabras a veces no alcanzan a explicar por completo. Representan la vida, la paciencia, el crecimiento, la delicadeza y también la fortaleza que existe en aquello que florece aun cuando las circunstancias no son perfectas.</p>
+    </article>
+  </div>
+</section>
+
+<section class="scene" data-p="lilac" style="--bg:linear-gradient(180deg,#f3ecf8,#e4d3ef 60%,#d7c0e7)">
+  <div class="wrap">
+    <svg class="art" data-art="promise" viewBox="0 0 300 240" aria-hidden="true"></svg>
+    <article class="card">
+      <p class="kicker">Lo que deposito en ellas</p>
+      <h2>Una promesa silenciosa</h2>
+      <p>Entregártelas es un acto profundamente personal para mí, porque en ellas también deposito una promesa silenciosa de lealtad, sinceridad, transparencia y profundidad. Son una forma de decirte que valoro cada espacio compartido, cada conversación, cada risa y cada momento que hemos construido juntos.</p>
+    </article>
+  </div>
+</section>
+
+<section class="scene" data-p="gold" style="--bg:linear-gradient(180deg,#fff2e5,#fbd8c3 58%,#f3baa8)">
+  <div class="wrap">
+    <svg class="art" data-art="two" viewBox="0 0 300 240" aria-hidden="true"></svg>
+    <article class="card">
+      <p class="kicker">Entre nosotros</p>
+      <h2 class="script">La Complicidad</h2>
+      <p>Quizá por eso estas flores también reflejan <em class="hl">La Complicidad</em> que hemos ido construyendo entre nosotros. Esa que se encuentra en los pequeños detalles, en las conversaciones interminables, en la forma en que nos entendemos y en la tranquilidad de saber que siempre podemos encontrar refugio el uno en el otro.</p>
+    </article>
+  </div>
+</section>
+
+<section class="scene night" data-p="night" style="--bg:radial-gradient(ellipse at 72% 8%,#43407c,#1d1f44 52%,#0f1029)">
+  <div class="sky"></div>
+  <div class="wrap">
+    <svg class="art" data-art="moon" viewBox="0 0 300 240" aria-hidden="true"></svg>
+    <article class="card">
+      <p class="kicker">Calma en los días agitados</p>
+      <h2 class="script">Asilo</h2>
+      <p>También llevan consigo algo de <em class="hl">Asilo</em>, porque con el paso del tiempo te has convertido en una de esas personas que transmiten calma incluso en los días más agitados. Hay una paz muy especial en tu presencia, en tu manera de ver el mundo y en la forma tan auténtica con la que llegas a la vida de quienes te rodean.</p>
+    </article>
+  </div>
+</section>
+
+<section class="scene" data-p="rose" style="--bg:linear-gradient(180deg,#fce4e8,#f2bcc7 58%,#e39bad)">
+  <div class="wrap">
+    <svg class="art" data-art="truth" viewBox="0 0 300 240" aria-hidden="true"></svg>
+    <article class="card">
+      <p class="kicker">Entre cada pétalo</p>
+      <h2 class="script">Es Verdad</h2>
+      <p>Y si soy completamente sincero, entre cada pétalo también está presente <em class="hl">Es Verdad</em>. La verdad de admirar la mujer extraordinaria que eres, la verdad de sentir un cariño inmenso por ti y la verdad de agradecer profundamente todo lo que compartes conmigo.</p>
+    </article>
+  </div>
+</section>
+
+<section class="scene" data-p="gold" style="--bg:linear-gradient(180deg,#fff8e2,#fbe4ab 52%,#f3c47c)">
+  <div class="wrap">
+    <svg class="art" data-art="sun" viewBox="0 0 300 240" aria-hidden="true"></svg>
+    <article class="card">
+      <p class="kicker">Una certeza que llegó sin avisar</p>
+      <h2 class="script">Qué Se Siente Que Me Gustes Tanto</h2>
+      <p>Porque al final hay sentimientos que crecen de una manera tan natural que resulta imposible ignorarlos. Y es precisamente ahí donde aparece <em class="hl">Qué Se Siente Que Me Gustes Tanto</em>, no como una pregunta, sino como una de esas certezas que llegan sin avisar y terminan llenando de luz los días.</p>
+    </article>
+  </div>
+</section>
+
+<section class="scene" data-p="rose" style="--bg:linear-gradient(180deg,#fef2f3,#f8d5dc 60%,#efb7c4)">
+  <div class="wrap">
+    <svg class="art" data-art="bouquet" viewBox="0 0 300 240" aria-hidden="true"></svg>
+    <article class="card">
+      <p class="kicker">Para cerrar la carta</p>
+      <h2>Gracias por tu esencia</h2>
+      <p>Espero que estas flores te acompañen hoy y te recuerden lo especial que eres. Gracias por tu esencia, por tu inteligencia, por tu sensibilidad y por esa forma tan única que tienes de dejar huella en todo aquello que haces.</p>
+    </article>
+  </div>
+</section>
+
+<!-- Panel: el universo -->
+<style>
+.uni .wrap{max-width:760px;text-align:center}
+.uni h2{font-size:clamp(40px,10vw,68px);color:#ffe6ee;line-height:1.12;text-shadow:0 0 30px rgba(255,180,210,.5);margin:2px 0 8px}
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,20px);margin-top:10px}
+.tile{position:relative;min-height:clamp(150px,36vw,200px);border-radius:22px;padding:18px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.18);color:#fbeef4;transition:transform .35s,background .35s,box-shadow .35s}
+.scene.on .tile{animation:rise .9s both}
+.tile:hover{transform:translateY(-3px);box-shadow:0 0 34px -6px rgba(255,190,215,.55)}
+.tile b{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:clamp(22px,5.4vw,30px);line-height:1.1}
+.tile small{font-size:13px;opacity:.7}
+.tile svg{width:44px;height:44px;transition:transform .6s}
+.tile.seen{background:linear-gradient(160deg,rgba(255,214,140,.22),rgba(255,160,200,.1))}
+.tile.seen svg{transform:rotate(72deg) scale(1.1)}
+.tile.seen .st{fill:#ffd98a}
+.tile .msg{display:none}
+.after{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;color:#ffd9e5;margin:14px 0 0;opacity:0;transition:opacity 1.2s}
+.after.show{opacity:1}
+</style>
+<section class="scene night uni" data-p="night" style="--bg:radial-gradient(ellipse at 50% 0%,#40276b,#1b1342 48%,#0a0820)">
+  <div class="sky"></div>
+  <div class="wrap">
+    <p class="kicker">Toca cada estrella</p>
+    <h2 class="script">Eres la mujer más hermosa del universo</h2>
+    <div class="grid4">
+      <button class="tile"><svg viewBox="0 0 40 40"><path class="st" d="M20 2l5 12 13 1-10 8 3 13-11-7-11 7 3-13L2 15l13-1z" fill="#f6dbe6"/></svg><b>Cuando…</b><small>Toca para descubrir</small>
+        <span class="msg">Cuando sonríes, el mundo entero parece bajar el volumen para escucharte. Cuando hablas de lo que te apasiona, te brillan los ojos de una forma que ninguna estrella logra imitar.</span></button>
+      <button class="tile"><svg viewBox="0 0 40 40"><path class="st" d="M20 2l5 12 13 1-10 8 3 13-11-7-11 7 3-13L2 15l13-1z" fill="#f6dbe6"/></svg><b>Sobre todo también…</b><small>Toca para descubrir</small>
+        <span class="msg">Sobre todo también por tu corazón: por la ternura con la que cuidas a los tuyos y por esa fuerza tranquila con la que enfrentas cada día, incluso los difíciles.</span></button>
+      <button class="tile"><svg viewBox="0 0 40 40"><path class="st" d="M20 2l5 12 13 1-10 8 3 13-11-7-11 7 3-13L2 15l13-1z" fill="#f6dbe6"/></svg><b>Sin olvidar también…</b><small>Toca para descubrir</small>
+        <span class="msg">Sin olvidar también tu inteligencia, tu manera de pensar el mundo y esas conversaciones contigo que nunca quiero que terminen.</span></button>
+      <button class="tile"><svg viewBox="0 0 40 40"><path class="st" d="M20 2l5 12 13 1-10 8 3 13-11-7-11 7 3-13L2 15l13-1z" fill="#f6dbe6"/></svg><b>No dejemos de lado cuando…</b><small>Toca para descubrir</small>
+        <span class="msg">No dejemos de lado cuando ríes sin pensarlo, cuando te concentras, cuando simplemente estás. Porque hasta en lo más sencillo, eres hermosa.</span></button>
+    </div>
+    <p class="after" id="after">…y aun así, todas las palabras se quedan cortas.</p>
+  </div>
+</section>
+
+<!-- Galería -->
+<style>
+.gal .wrap{max-width:820px;text-align:center}
+.gal h2{font-size:clamp(34px,8vw,52px);color:var(--wine);margin-bottom:4px}
+.gal .sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:var(--rose);margin:0 0 8px}
+.line{position:relative;height:26px;margin:0 -8px}
+.line svg{width:100%;height:100%;overflow:visible}
+.pol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;padding:4px 4px 0}
+@media(min-width:680px){.pol{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ph{position:relative;background:#fffdfb;padding:10px 10px 0;border-radius:4px;box-shadow:0 14px 28px -14px rgba(91,26,46,.45);transform:rotate(var(--r));transition:transform .4s;opacity:0}
+.scene.on .ph{animation:drop .9s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes drop{from{opacity:0;transform:translateY(-30px) rotate(var(--r))}to{opacity:1;transform:rotate(var(--r))}}
+.ph:hover{transform:rotate(0) scale(1.03)}
+.ph::before{content:"";position:absolute;top:-10px;left:50%;width:12px;height:24px;margin-left:-6px;background:linear-gradient(90deg,#c49a6c,#e2c095,#c49a6c);border-radius:3px;z-index:1}
+.ph svg,.ph img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px}
+.ph figcaption{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:clamp(17px,4.2vw,21px);color:var(--wine);padding:8px 2px 10px;line-height:1.2}
+</style>
+<section class="scene gal" data-p="rose" style="--bg:linear-gradient(180deg,#fcf1ec,#f5dcd8 70%,#efc9cd)">
+  <div class="wrap">
+    <h2>Imágenes y cosas que me acuerdan de ti</h2>
+    <p class="sub">Pequeñas cosas del mundo que, sin querer, me llevan a ti</p>
+    <div class="line" aria-hidden="true"><svg viewBox="0 0 300 26" preserveAspectRatio="none" id="lights"></svg></div>
+    <div class="pol" id="pol"></div>
+  </div>
+</section>
+
+<!-- Final -->
+<section class="scene" data-p="rose" style="--bg:radial-gradient(ellipse at 50% 30%,#fff4f5,#f7d3db 55%,#eab0bf)">
+  <div class="wrap" style="text-align:center">
+    <svg class="art" data-art="final" viewBox="0 0 300 240" aria-hidden="true"></svg>
+    <article class="card">
+      <p class="kicker">Y esto no es un final</p>
+      <h2 class="script">Con todo mi corazón</h2>
+      <p>Puedes volver aquí cuando quieras: estas flores no se marchitan.</p>
+      <p style="margin-top:18px"><button class="again" id="again">Leer de nuevo</button></p>
+    </article>
+    <a class="daily" href="mantra.html">
+      <svg viewBox="-30 -34 60 60" aria-hidden="true" id="dailyart"></svg>
+      <span><b>Tu mantra de cada día</b><small>Toca aquí cada mañana: un mantra y una frase nueva, solo para ti</small></span>
+    </a>
+  </div>
+</section>
+
+<style>
+.daily{display:flex;align-items:center;gap:14px;text-align:start;text-decoration:none;color:#fff;background:linear-gradient(135deg,#6b4aa8,#9a6cc2);border-radius:22px;padding:16px 20px;box-shadow:0 18px 40px -20px rgba(70,40,120,.7);transition:transform .3s}
+.daily:hover{transform:translateY(-3px)}
+.scene.on .daily{animation:rise 1.1s .9s both}
+.daily svg{width:54px;height:54px;flex:none;background:rgba(255,255,255,.18);border-radius:50%}
+.daily b{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:24px;line-height:1.1}
+.daily small{display:block;font-size:14px;line-height:1.4;opacity:.9;margin-top:4px}
+</style>
+<!-- Navegación, pétalos y ventana -->
+<style>
+#pt{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+.nav{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:10px;padding:6px;border-radius:999px;background:rgba(255,248,247,.75);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 10px 30px -12px rgba(91,26,46,.5);color:var(--wine);transition:opacity .6s}
+.nav[hidden]{display:flex;opacity:0;pointer-events:none}
+.dark .nav{background:rgba(26,22,60,.7);color:#ffe3ec}
+.nav button{min-width:44px;height:44px;border-radius:999px;display:grid;place-items:center;font-size:26px;line-height:1}
+.nav button:disabled{opacity:.3;cursor:default}
+.next,.again{padding:0 20px;font-family:"Cormorant Garamond",serif!important;font-style:italic;font-weight:600;font-size:20px!important;background:var(--wine)!important;color:#fff4f6!important;border-radius:999px;min-height:44px}
+.dark .next{background:#f3b9cc!important;color:#2a0f2a!important}
+.dots{display:flex;gap:5px;padding:0 2px}
+.dots i{width:7px;height:7px;border-radius:0 60% 0 60%;background:currentColor;opacity:.25;transform:rotate(45deg);transition:opacity .4s,transform .4s}
+.dots i.on{opacity:1;transform:rotate(45deg) scale(1.45)}
+@media(max-width:380px){.dots{display:none}}
+.ov{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:20px;background:rgba(20,8,20,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .45s}
+.ov.show{opacity:1;pointer-events:auto}
+.ovbox{position:relative;width:min(100%,460px);max-height:90vh;overflow:auto;border-radius:26px;padding:34px 26px 28px;text-align:center;transform:scale(.92);transition:transform .5s cubic-bezier(.2,.9,.3,1.2)}
+.ov.show .ovbox{transform:none}
+.ovbox.u{background:radial-gradient(ellipse at 50% 0%,#4a2f78,#1d1545 70%);color:#fbeef4;border:1px solid rgba(255,255,255,.18)}
+.ovbox.u h3{font-size:34px;color:#ffe3ec;margin:10px 0 14px}
+.ovbox.u p{font-size:18px;margin:0}
+.ovbox.g{background:#fffdfb;padding:14px 14px 4px;border-radius:6px;color:var(--wine)}
+.ovbox.g svg,.ovbox.g img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.ovbox.g p{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;line-height:1.4;margin:0 6px 18px}
+.ovbox.g h3{font-size:28px;padding:14px 0 6px}
+.x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;font-size:28px;line-height:1;z-index:1;background:rgba(255,255,255,.12)}
+.g .x{background:rgba(255,255,255,.85)}
+</style>
+<canvas id="pt" aria-hidden="true"></canvas>
+<nav class="nav" id="nav" hidden aria-label="Avanzar por la carta">
+  <button id="prev" aria-label="Anterior">‹</button>
+  <div class="dots" id="dots"></div>
+  <button id="next" class="next">Continuar</button>
+</nav>
+<div class="ov" id="ov" aria-hidden="true"><div class="ovbox" id="ovbox" role="dialog" aria-modal="true"><button class="x" id="x" aria-label="Cerrar">×</button><div id="ovc"></div></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- flores ---------- */
+const P=(r,w)=>`M0 0C${-w} ${-r*.35} ${-w} ${-r} 0 ${-r}C${w} ${-r} ${w} ${-r*.35} 0 0Z`;
+const arc=(r,a0,a1)=>{const p=a=>[(r*Math.cos(a*Math.PI/180)).toFixed(1),(r*Math.sin(a*Math.PI/180)).toFixed(1)];const[x0,y0]=p(a0),[x1,y1]=p(a1);return`M${x0} ${y0}A${r} ${r} 0 1 1 ${x1} ${y1}`};
+const F={
+ rose(a,b,s=1){const r=21*s;let g=`<path d="${P(r*1.3,r*.85)}" fill="${b}" opacity=".9" transform="rotate(-55)"/><path d="${P(r*1.3,r*.85)}" fill="${b}" opacity=".9" transform="rotate(55)"/><circle r="${r}" fill="${a}"/>`;
+  for(let k=0;k<4;k++){const rr=r*(.86-k*.2),st=k*75;g+=`<path d="${arc(rr,st,st+235)}" fill="none" stroke="${b}" stroke-width="${1.9*s}" stroke-linecap="round" opacity=".85"/>`}return g},
+ peony(a,b,s=1){let g='';for(const[n,r,o,c]of[[8,30,0,a],[7,23,22,b],[6,16,8,a],[5,10,35,b]])for(let i=0;i<n;i++)g+=`<path d="${P(r*s,r*s*.62)}" fill="${c}" stroke="${b}" stroke-opacity=".3" stroke-width=".8" transform="rotate(${o+i*360/n})"/>`;return g+`<circle r="${4*s}" fill="#f6d47a"/>`},
+ daisy(a,b,s=1){let g='';for(let i=0;i<14;i++)g+=`<ellipse cy="${-13*s}" rx="${3.6*s}" ry="${11*s}" fill="${a}" stroke="rgba(0,0,0,.06)" transform="rotate(${i*360/14})"/>`;return g+`<circle r="${6.5*s}" fill="${b}"/><circle r="${3*s}" cx="${-1.5*s}" cy="${-1.5*s}" fill="#fff" opacity=".25"/>`},
+ tulip(a,b,s=1){return`<g transform="scale(${s})"><path d="M-14 0C-17 -16 -13 -30 -8 -36L0 -26L8 -36C13 -30 17 -16 14 0C9 6 -9 6 -14 0Z" fill="${a}"/><path d="M-7 1C-9 -18 -4 -32 0 -38C4 -32 9 -18 7 1Z" fill="${b}" opacity=".9"/></g>`},
+ lav(a,b,s=1){let g='';for(let i=0;i<9;i++)g+=`<ellipse cx="${(i%2?3:-3)*s}" cy="${-i*5.5*s}" rx="${3.2*s}" ry="${4.6*s}" fill="${i%3?a:b}"/>`;return g},
+ violet(a,b,s=1){return [[-35,a],[35,a],[-100,b],[100,b],[180,'#b596ea']].map(([r,c])=>`<ellipse cy="${-13*s}" rx="${10*s}" ry="${14*s}" fill="${c}" transform="rotate(${r})"/>`).join('')+`<circle r="${4.5*s}" fill="#ffd45e"/>`},
+ bud(a,b,s=1){return`<g transform="scale(${s})"><path d="M0 4C-9 0 -9 -14 0 -22C9 -14 9 0 0 4Z" fill="${a}"/><path d="M0 4C-4 -4 -3 -14 0 -22" fill="none" stroke="${b}" stroke-width="1.6"/><path d="M-6 2C-8 -4 -5 -7 0 -4C5 -7 8 -4 6 2Z" fill="#6d8a57"/></g>`}
+};
+const leaf=(x,y,r)=>`<path d="M0 0C6 -7 18 -8 26 -2C18 4 7 5 0 0Z" fill="#6f8f58" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r})"/>`;
+function stem([k,dx,dy,c,s=1,bx=0],i){
+ const lr=dx>=0?-35:-145;
+ return`<g transform="translate(${150+bx} 236)"><g class="sw" style="animation-delay:${-i*1.7}s;animation-duration:${6+i%3}s"><g class="bl" style="animation-delay:${.2+i*.17}s"><path d="M0 0Q${dx*.3} ${dy*.55} ${dx} ${dy}" fill="none" stroke="#557043" stroke-width="2.4" stroke-linecap="round"/>${leaf(dx*.25,dy*.42,lr)}${leaf(dx*.12,dy*.22,lr+(dx>=0?-120:120))}<g transform="translate(${dx} ${dy})">${F[k](c[0],c[1],s)}</g></g></g></g>`}
+const bow=c=>`<g class="deco" transform="translate(150 226)"><path d="M-2 2L-14 28M2 2L14 28" stroke="${c}" stroke-width="5" stroke-linecap="round"/><path d="M0 0C-20 -16 -33 -4 -24 7C-15 15 -6 6 0 0ZM0 0C20 -16 33 -4 24 7C15 15 6 6 0 0Z" fill="${c}"/><circle r="5" fill="${c}" stroke="rgba(0,0,0,.15)"/></g>`;
+const glow=(c,cy=110,r=80)=>`<circle class="deco" cx="150" cy="${cy}" r="${r}" fill="${c}" opacity=".55"/>`;
+const rays=c=>{let g='<g class="deco" opacity=".55">';for(let i=0;i<16;i++)g+=`<path d="M150 100L${(150+130*Math.cos(i*Math.PI/8)).toFixed(0)} ${(100+130*Math.sin(i*Math.PI/8)).toFixed(0)}" stroke="${c}" stroke-width="${i%2?2:5}" stroke-linecap="round"/>`;return g+`</g>`+glow('#fff2c2',100,52)};
+const heart=c=>`<path class="deco" d="M150 190C95 150 70 120 70 92A40 40 0 0 1 150 72A40 40 0 0 1 230 92C230 120 205 150 150 190Z" fill="${c}" opacity=".35"/>`;
+const moon=`<g class="deco"><mask id="mm"><circle cx="225" cy="58" r="28" fill="#fff"/><circle cx="238" cy="49" r="25" fill="#000"/></mask><circle cx="225" cy="58" r="40" fill="#fff4d8" opacity=".12"/><circle cx="225" cy="58" r="28" fill="#fff1cf" mask="url(#mm)"/></g>`;
+const VI=['#7c55c2','#9b74da'],PK=['#f7bcc6','#c4566e'],RD=['#d8405f','#8e1c36'],WH=['#fffaf6','#efc9cf'],YE=['#ffd45e','#7a4a1e'],LI=['#c9a3e3','#9a6cc2'],PE=['#ffc7a8','#e07b6a'];
+const ART={
+ dawn:glow('#ffd9c9')+[['tulip',-44,-112,['#f6a6b5','#e27791']],['rose',0,-150,PK,1.1],['daisy',44,-118,['#fff','#f3c35b'],.9]].map(stem).join(''),
+ garden:[['lav',-78,-110,LI,.9],['tulip',-46,-140,['#f48aa1','#d65a78']],['daisy',-6,-170,['#fff','#f3c35b']],['rose',38,-140,PE],['bud',76,-104,['#f2a3b4','#b9506b'],1.1],['daisy',8,-100,['#fbe0ea','#f0b34c'],.7]].map(stem).join(''),
+ promise:glow('#f3e9fb',100,76)+[['lav',-56,-128,LI],['lav',58,-124,LI],['lav',-28,-100,LI,.8],['rose',0,-156,WH,1.15],['lav',30,-104,LI,.8]].map(stem).join('')+bow('#a679c8'),
+ two:glow('#ffe3cc',105,84)+[['rose',36,-150,['#f7a99d','#c9504f'],1.1,-40],['peony',-36,-146,PK,.95,40],['bud',-10,-92,['#f7c0b2','#c9504f'],.9,-40]].map(stem).join(''),
+ moon:moon+[['daisy',-40,-118,WH,.95],['daisy',0,-156,WH],['bud',40,-116,WH,1.1],['lav',-70,-96,['#d8cdf7','#b0a2ec'],.8]].map(stem).join(''),
+ truth:heart('#ffffff')+[['bud',-46,-112,RD,1.1],['rose',0,-160,RD,1.35],['bud',46,-114,RD,1.1]].map(stem).join(''),
+ sun:rays('#ffd977')+[['daisy',-52,-128,YE,1.05],['daisy',0,-166,YE,1.25],['daisy',52,-126,YE,1.05],['daisy',-22,-100,['#fff','#f2b33c'],.75],['daisy',26,-98,['#fff','#f2b33c'],.75]].map(stem).join(''),
+ bouquet:[['violet',-86,-100,VI,.95],['violet',-34,-108,VI,1],['violet',22,-132,VI,1.05],['violet',82,-110,VI,.95],['daisy',-58,-144,WH,1.05],['daisy',-12,-178,WH,1.2],['daisy',30,-102,['#fff','#f3c35b'],.85],['daisy',52,-160,WH,1.05]].map(stem).join('')+bow('#b94a66'),
+ final:glow('#fff',100,90)+[['violet',-86,-100,VI,.95],['violet',-34,-108,VI,1],['violet',22,-132,VI,1.05],['violet',82,-110,VI,.95],['daisy',-58,-144,WH,1.05],['daisy',-12,-178,WH,1.2],['daisy',30,-102,['#fff','#f3c35b'],.85],['daisy',52,-160,WH,1.05]].map(stem).join('')+bow('#6b4aa8')
+};
+for(const s of $$('svg[data-art]'))s.innerHTML=ART[s.dataset.art];
+$('#dailyart').innerHTML=F.daisy('#fff','#ffcf4d',.95);
+
+/* ---------- estrellas ---------- */
+for(const sky of $$('.sky')){let h='';for(let i=0;i<90;i++){const z=Math.random()<.15?3:Math.random()<.5?2:1.3;h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*100).toFixed(1)}%;width:${z}px;height:${z}px;animation-delay:${(-Math.random()*4).toFixed(1)}s"></i>`}sky.innerHTML=h}
+
+/* ---------- galería ---------- */
+/* Para usar una foto real: pon el archivo junto a index.html y escribe su nombre como cuarto dato, p. ej. 'libros.jpg' */
+const spiral=()=>{let d='M100 100';for(let t=0;t<6*Math.PI;t+=.2){const r=2+3.6*t;d+=`L${(100+r*Math.cos(t)).toFixed(1)} ${(100+r*Math.sin(t)).toFixed(1)}`}return d};
+const PICS=[
+ ['Los libros','Las páginas que nos han acompañado y todas las que aún nos faltan por leer juntos.',()=>`<rect width="200" height="200" fill="#f1e4d6"/><rect x="40" y="152" width="124" height="22" rx="3" fill="#5b1a2e"/><rect x="50" y="130" width="110" height="22" rx="3" fill="#c4566e"/><rect x="36" y="108" width="118" height="22" rx="3" fill="#6d8a57"/><rect x="54" y="88" width="102" height="20" rx="3" fill="#b98a3e"/><path d="M52 163h26M64 141h20M48 119h30M66 98h18" stroke="#fff" stroke-width="2" opacity=".55"/><path d="M100 86C84 74 60 72 44 76V40C60 36 84 38 100 50Z" fill="#fffaf5" stroke="#d8c3b0"/><path d="M100 86C116 74 140 72 156 76V40C140 36 116 38 100 50Z" fill="#fffaf5" stroke="#d8c3b0"/><path d="M54 50h34M54 58h34M54 66h28M112 50h34M112 58h34" stroke="#c9b5a4" stroke-width="1.6"/><path d="M128 44v34l5-5 5 5V42" fill="#e98aa0"/>`],
+ ['La música de Drexler','Canciones que piensan y sienten al mismo tiempo, como tú.',()=>`<rect width="200" height="200" fill="#284750"/><circle cx="92" cy="112" r="64" fill="#121212"/>${[56,48,40,32].map(r=>`<circle cx="92" cy="112" r="${r}" fill="none" stroke="#2c2c2c"/>`).join('')}<path d="M44 80A58 58 0 0 1 92 54" stroke="#fff" opacity=".18" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="92" cy="112" r="20" fill="#e98aa0"/><circle cx="92" cy="112" r="3" fill="#121212"/><path d="M172 30L152 118L130 126" stroke="#d9d2c4" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="172" cy="30" r="8" fill="#d9d2c4"/><g stroke="#ffd98a" stroke-width="3" fill="none"><path d="M152 160v-24l18-5v22"/></g><ellipse cx="148" cy="161" rx="6" ry="4.5" fill="#ffd98a"/><ellipse cx="166" cy="154" rx="6" ry="4.5" fill="#ffd98a"/><path d="M36 30v18" stroke="#ffd98a" stroke-width="3"/><ellipse cx="32" cy="49" rx="5.5" ry="4" fill="#ffd98a"/>`],
+ ['Tus gafas medio redondas y azulitas','Ese detalle tan tuyo que me encanta encontrar cuando te miro.',()=>`<rect width="200" height="200" fill="#f6e9ef"/><ellipse cx="100" cy="150" rx="78" ry="8" fill="#e8d3dc"/><path d="M34 98L10 90M166 98L190 90" stroke="#6f9fcf" stroke-width="5" stroke-linecap="round"/><circle cx="64" cy="106" r="31" fill="#bfe0f5" fill-opacity=".55" stroke="#6f9fcf" stroke-width="5"/><circle cx="136" cy="106" r="31" fill="#bfe0f5" fill-opacity=".55" stroke="#6f9fcf" stroke-width="5"/><path d="M95 102Q100 92 105 102" stroke="#6f9fcf" stroke-width="5" fill="none"/><path d="M48 96l14-14M54 104l20-20M120 96l14-14M126 104l20-20" stroke="#fff" stroke-width="3" opacity=".7" stroke-linecap="round"/>`],
+ ['Las conversaciones profundas','Me gustaría saber qué opinas y perderme contigo en una espiral de intelectualismos y demás.',()=>`<rect width="200" height="200" fill="#2e1d55"/><path d="${spiral()}" fill="none" stroke="#f3b9cc" stroke-width="2" opacity=".55"/><g transform="translate(22 30)"><rect width="78" height="44" rx="16" fill="#f7c9d3"/><path d="M18 42l-6 14 18-12" fill="#f7c9d3"/><text x="39" y="30" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#5b1a2e">¿y si…?</text></g><g transform="translate(102 128)"><rect width="76" height="42" rx="16" fill="#ffd98a"/><path d="M58 40l8 14-18-12" fill="#ffd98a"/><circle cx="24" cy="21" r="4" fill="#5b1a2e"/><circle cx="38" cy="21" r="4" fill="#5b1a2e"/><circle cx="52" cy="21" r="4" fill="#5b1a2e"/></g>`],
+ ['Un café que se enfría mientras hablamos','Porque contigo el tiempo se olvida de pasar.',()=>`<rect width="200" height="200" fill="#f6e6d6"/><ellipse cx="100" cy="150" rx="64" ry="12" fill="#e2c8ae"/><path d="M58 92h84l-8 54c-1 6-6 10-12 10H78c-6 0-11-4-12-10z" fill="#fffaf5"/><path d="M142 104c18 0 18 28 -4 28" fill="none" stroke="#fffaf5" stroke-width="8"/><ellipse cx="100" cy="92" rx="42" ry="7" fill="#7a4a2e"/><path d="M86 82c-8-10 8-16 0-28M104 80c-8-10 8-16 0-28M120 82c-8-10 8-16 0-28" fill="none" stroke="#c9a88c" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="M100 124c-8-6-12-10-12-14a6 6 0 0 1 12-2a6 6 0 0 1 12 2c0 4-4 8-12 14z" fill="#e98aa0"/>`],
+ ['Las margaritas y las violetas','Sencillas, delicadas y fuertes a la vez. Todas, de alguna manera, me recuerdan a ti.',()=>`<rect width="200" height="200" fill="#f1e6f6"/><g transform="translate(-50 -40)">${[['violet',-52,-96,VI,1.2],['daisy',-24,-132,WH],['violet',4,-150,VI,1.3],['daisy',34,-118,['#fff','#f3c35b']],['violet',56,-92,VI,1.1]].map(stem).join('').replaceAll('class="bl"','').replaceAll('class="sw"','')}</g>`]
+];
+const shot=(it,u)=>it[3]?`<img src="${it[3]}" alt="${it[0]}" loading="lazy">`:`<svg viewBox="0 0 200 200">${it[2](u)}</svg>`;
+$('#pol').innerHTML=PICS.map((it,i)=>`<button class="ph" data-i="${i}" style="--r:${[-4,3,-2,4,-3,2][i]}deg;animation-delay:${.2+i*.12}s">${shot(it,'a'+i)}<figcaption>${it[0]}</figcaption></button>`).join('');
+let L='<path d="M0 4Q150 30 300 4" fill="none" stroke="#a6805e" stroke-width="1.2"/>';for(let i=1;i<14;i++){const x=i*300/14,y=4+26*4*(x/300)*(1-x/300)*.98;L+=`<circle cx="${x.toFixed(0)}" cy="${(y+3).toFixed(1)}" r="3.2" fill="${i%2?'#ffd98a':'#f7b3c4'}"><animate attributeName="opacity" values="1;.35;1" dur="${2+i%3}s" begin="${i*.2}s" repeatCount="indefinite"/></circle>`}
+$('#lights').innerHTML=L;
+
+/* ---------- ventana ---------- */
+const ov=$('#ov'),box=$('#ovbox'),ovc=$('#ovc');let lastFocus=null;
+function openOv(kind,html){box.className='ovbox '+kind;ovc.innerHTML=html;ov.classList.add('show');ov.setAttribute('aria-hidden','false');lastFocus=document.activeElement;$('#x').focus()}
+function closeOv(){ov.classList.remove('show');ov.setAttribute('aria-hidden','true');lastFocus&&lastFocus.focus()}
+$('#x').addEventListener('click',closeOv);ov.addEventListener('click',e=>{if(e.target===ov)closeOv()});
+$$('.tile').forEach((t,i)=>{t.style.animationDelay=(.4+i*.15)+'s';t.addEventListener('click',()=>{
+ const star='<svg width="54" height="54" viewBox="0 0 40 40"><path d="M20 2l5 12 13 1-10 8 3 13-11-7-11 7 3-13L2 15l13-1z" fill="#ffd98a"/></svg>';
+ openOv('u',`${star}<h3>${t.querySelector('b').textContent}</h3><p>${t.querySelector('.msg').textContent}</p>`);
+ t.classList.add('seen');t.querySelector('small').textContent='Ya la descubriste';
+ if($$('.tile.seen').length===4)$('#after').classList.add('show');
+})});
+$$('.ph').forEach(p=>p.addEventListener('click',()=>{const i=+p.dataset.i,it=PICS[i];openOv('g',`${shot(it,'z'+i)}<h3>${it[0]}</h3><p>${it[1]}</p>`)}));
+
+/* ---------- escenas ---------- */
+const scenes=$$('.scene'),N=scenes.length,nav=$('#nav'),prev=$('#prev'),next=$('#next'),dots=$('#dots');
+dots.innerHTML='<i></i>'.repeat(N-1);
+let cur=0;
+function go(i){
+ i=Math.max(0,Math.min(N-1,i));if(i===cur)return;
+ scenes[cur].classList.remove('on');cur=i;const s=scenes[i];s.scrollTop=0;s.classList.add('on');
+ document.body.classList.toggle('dark',s.classList.contains('night'));
+ nav.hidden=i===0;prev.disabled=i<=1;
+ next.textContent=i===N-1?'Volver al inicio':'Continuar';
+ [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i-1));
+ setPal(s.dataset.p);
+}
+const env=$('#env');
+env.addEventListener('click',()=>{if(env.classList.contains('open'))return;env.classList.add('open');setTimeout(()=>go(1),reduce?200:1700)});
+next.addEventListener('click',()=>go(cur===N-1?1:cur+1));
+prev.addEventListener('click',()=>go(cur-1));
+$('#again').addEventListener('click',()=>go(1));
+addEventListener('keydown',e=>{if(e.key==='Escape')return closeOv();if(ov.classList.contains('show')||cur===0)return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft'&&cur>1)go(cur-1)});
+let tx=0,ty=0;
+addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{if(cur===0||ov.classList.contains('show'))return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){if(dx<0&&cur<N-1)go(cur+1);else if(dx>0&&cur>1)go(cur-1)}},{passive:true});
+
+/* ---------- pétalos ---------- */
+const cv=$('#pt'),cx=cv.getContext('2d');let W=0,H=0,dpr=1;
+const PAL={rose:['#f4a7b6','#e88aa0','#fcd6dd'],gold:['#f6c86b','#f2a7b5','#fff0c4'],night:['#ffffff','#e9dcff','#ffd6e2'],lilac:['#d4b2ec','#f3c4d3','#ffffff']};
+let pal=PAL.rose;function setPal(p){pal=PAL[p]||PAL.rose}
+function size(){dpr=Math.min(devicePixelRatio||1,2);W=cv.width=innerWidth*dpr;H=cv.height=innerHeight*dpr}
+size();addEventListener('resize',size);
+const mk=init=>({x:Math.random(),y:init?Math.random():-.05,s:5+Math.random()*7,v:.0007+Math.random()*.001,w:Math.random()*6.28,r:Math.random()*6.28,c:Math.random()*3|0});
+const ps=Array.from({length:innerWidth<600?16:26},()=>mk(true));
+function frame(){cx.clearRect(0,0,W,H);for(const p of ps){p.y+=p.v;p.w+=.018;p.r+=.008;const s=p.s*dpr;cx.save();cx.translate((p.x+Math.sin(p.w)*.035)*W,p.y*H);cx.rotate(p.r);cx.scale(1,Math.abs(Math.cos(p.w))*.55+.45);cx.globalAlpha=.5;cx.fillStyle=pal[p.c];cx.beginPath();cx.moveTo(0,-s);cx.quadraticCurveTo(s,-s*.2,0,s);cx.quadraticCurveTo(-s,-s*.2,0,-s);cx.fill();cx.restore();if(p.y>1.05)Object.assign(p,mk(false))}requestAnimationFrame(frame)}
+if(!reduce)frame();
+}
+</script>
+</body>
+</html>
